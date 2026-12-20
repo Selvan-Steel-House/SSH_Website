@@ -1,13 +1,4 @@
 {
   "version": 1,
-  "items": [
-    {
-      "id": "5f6a7124aa5e4da19822535adedbf872",
-      "section": "offers",
-      "ext": "webp",
-      "alt": "Offer image 1",
-      "caption": "",
-      "fingerprint": "1883217d98cf08bd91cef245cc66ab843be929d2dcd99897efdf4b28dc8cceb0"
-    }
-  ]
+  "items": []
 }
