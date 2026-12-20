@@ -1,0 +1,29 @@
+<!-- Shared header: edit templates/header.html, then run node tools/sync-layout.mjs. -->
+<a class="skip" href="#main">Skip to content</a>
+<aside class="utility-strip" aria-label="Announcements">
+  <div class="announcement-window">
+    <div class="announcement-track" id="site-announcements">
+      <p>New Moon Sale on Dec 08 , 2026</p>
+      <p>Try our wide range of triply and cast iron products from Whitehorse</p>
+    </div>
+  </div>
+  <button class="announcement-toggle" type="button" aria-label="Pause announcements" aria-pressed="false" aria-controls="site-announcements" hidden><span aria-hidden="true">Ⅱ</span></button>
+</aside>
+<header class="header">
+  <div class="shell">
+    <div class="brand-pair">
+      <a class="logo" href="{{home}}"><img src="assets/logo.png" alt="Selvan Steel House — Vessels, Home Appliances, Furniture" width="2155" height="730"></a>
+      <a class="whitehorse-logo" href="{{sections}}#whitehorse" aria-label="White Horse section"><img src="assets/wh%203d%20logo.png" alt="White Horse" width="1424" height="1105"></a>
+    </div>
+    <button class="btn secondary menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav class="nav" id="navigation" aria-label="Website navigation">
+      <a href="{{home}}"{{current:home}}>Home</a>
+      <a href="{{sections}}#branches">Branches</a>
+      <a href="products.html"{{current:products}}>Products</a>
+      <a href="offers.html"{{current:offers}}>Offers</a>
+      <a href="gallery.html"{{current:gallery}}>Gallery</a>
+      <a href="about.html"{{current:about}}>About</a>
+      <a href="contact.html"{{current:contact}}>Contact</a>
+    </nav>
+  </div>
+</header>

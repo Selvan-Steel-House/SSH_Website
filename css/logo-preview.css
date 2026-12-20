@@ -1,0 +1,18 @@
+/* Side-by-side logo treatment shared by both comparison pages. */
+.logo-preview .header .shell { min-height: 78px; }
+.brand-pair { display: flex; align-items: center; flex: none; gap: 14px; }
+.whitehorse-logo {
+  display: grid; place-items: center; width: 100px; height: 64px;
+  border-left: 1px solid var(--rule); padding-left: 12px;
+}
+.whitehorse-logo img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+@media (min-width: 901px) and (max-width: 1000px) {
+  .logo-preview .header .logo { width: 211px; }
+  .whitehorse-logo { width: 82px; }
+}
+@media (max-width: 900px) {
+  .logo-preview .header .shell { min-height: 64px; }
+  .logo-preview .header .logo { width: clamp(140px, 45vw, 240px); height: 54px; }
+  .brand-pair { gap: 8px; }
+  .whitehorse-logo { width: clamp(58px, 17vw, 78px); height: 48px; padding-left: 6px; }
+}
