@@ -1,5 +1,6 @@
 /* Site-wide palette and the shared, non-sticky header. */
 :root {
+  color-scheme: only light;
   --ivory: #f7efdf;
   --paper: #f9f2e5;
   --sandal: #f3e8d4;
@@ -131,6 +132,9 @@ html { scroll-behavior: smooth; }
 .btn.secondary { border-color: #bfa571; background: transparent; }
 .btn.secondary:hover { background: var(--sandal); }
 .header .menu { display: none; }
+.header .menu { width: 46px; height: 44px; padding: 0; align-items: center; justify-content: center; }
+.menu-icon { display: grid; gap: 5px; width: 21px; }
+.menu-icon span { display: block; height: 2px; border-radius: 2px; background: currentColor; }
 @media (max-width: 1020px) {
   .header .shell { flex-wrap: wrap; gap: 0; min-height: 60px; }
   .header .logo { width: clamp(140px, 45vw, 240px); height: 54px; }
@@ -155,17 +159,21 @@ html { scroll-behavior: smooth; }
 .site-announcement {
   position: fixed; inset: 0; margin: auto; box-sizing: border-box;
   width: min(360px, calc(100% - 32px)); max-height: calc(100% - 32px);
-  overflow: auto; padding: 24px; border: 1px solid #d4b67c; border-radius: 16px;
-  background: #fffaf0; color: #302015; box-shadow: 0 16px 48px #26180740;
+  overflow: auto; padding: 26px; border: 1px solid var(--rule); border-radius: 16px;
+  background: var(--paper); color: var(--cocoa); box-shadow: 0 16px 48px #26180740;
 }
-.site-announcement::backdrop { background: #21180d66; }
+.site-announcement-kicker { display: block; margin: 0 36px 8px 0; color: var(--display-ink); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.site-announcement[open] { display: block; }
+.site-announcement:not([open]) { display: none; }
+.site-announcement::backdrop { background: #21180d40; }
 .site-announcement h2 { margin: 0 30px 12px 0; font-size: 1.45rem; color: #805414; }
 .site-announcement p { margin: 12px 0 18px; line-height: 1.5; overflow-wrap: anywhere; }
 .site-announcement-close {
-  position: absolute; top: 10px; right: 10px; width: 36px; height: 36px;
-  border: 0; border-radius: 50%; background: #eee0c7; color: #302015;
-  font: 24px/1 sans-serif; cursor: pointer;
+  position: absolute; top: 10px; right: 10px; width: 40px; height: 40px;
+  border: 0; border-radius: 50%; background: transparent; color: #66564c;
+  font: 22px/1 sans-serif; cursor: pointer;
 }
+.site-announcement-close:hover { background: var(--sandal); }
 .site-announcement-image { width: 100%; max-height: 210px; object-fit: contain; border-radius: 8px; }
 .site-announcement-image[hidden] { display: none; }
 .site-announcement-link {

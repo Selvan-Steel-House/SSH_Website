@@ -45,7 +45,42 @@ try {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   await send('Page.enable', {}, sessionId);
-  if (process.argv[2] === '--compare-tiles') {
+  if (process.argv[2] === '--theme-check') {
+    await send('Page.addScriptToEvaluateOnNewDocument', {
+      source: "try { sessionStorage.removeItem('ssh-offers-welcome-v2'); } catch {}"
+    }, sessionId);
+    for (const width of [390, 1440]) {
+      const target = pathToFileURL(resolve('index.html')).href;
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
+      await send('Page.navigate', { url: target }, sessionId);
+      let result;
+      for (let attempt = 0; attempt < 40; attempt++) {
+        await new Promise(r => setTimeout(r, 250));
+        try {
+          const response = await send('Runtime.evaluate', { returnByValue: true, expression: `
+            (() => {
+              if (location.href !== ${JSON.stringify(target)} || document.readyState !== 'complete') return null;
+              const dialog = document.querySelector('.site-announcement');
+              const menu = document.querySelector('.header .menu');
+              const popupVisible = !!dialog?.open && dialog.getBoundingClientRect().width > 0 &&
+                getComputedStyle(dialog).display !== 'none';
+              dialog?.querySelector('.site-announcement-close')?.click();
+              const menuVisible = getComputedStyle(menu).display !== 'none';
+              if (menuVisible) menu.click();
+              return { popupVisible, closed: !document.querySelector('.site-announcement[open]'),
+                scheme: getComputedStyle(document.documentElement).colorScheme, menuVisible,
+                menuLines: menu.querySelectorAll('.menu-icon span').length,
+                menuOpened: !menuVisible || menu.getAttribute('aria-expanded') === 'true' };
+            })()` }, sessionId);
+          result = response.result?.value;
+          if (result) break;
+        } catch {}
+      }
+      console.log(width + 'px', JSON.stringify(result));
+      if (!result?.popupVisible || !result.closed || !result.scheme.includes('light') ||
+          result.menuLines !== 3 || !result.menuOpened || result.menuVisible !== (width < 1020)) process.exitCode = 1;
+    }
+  } else if (process.argv[2] === '--compare-tiles') {
     const target = pathToFileURL(resolve('products/index.html')).href;
     for (const width of [320, 390, 768, 1440, 1920]) {
       await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);

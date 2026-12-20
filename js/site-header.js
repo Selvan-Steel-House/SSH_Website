@@ -51,6 +51,7 @@ if (location.protocol === 'http:' || location.protocol === 'https:') {
   const setOpen = open => {
     nav.classList.toggle("is-open", open);
     menu.setAttribute("aria-expanded", String(open));
+    menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   };
   menu.addEventListener("click", () => setOpen(!nav.classList.contains("is-open")));
   nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => setOpen(false)));
@@ -65,7 +66,8 @@ if (location.protocol === 'http:' || location.protocol === 'https:') {
 // Show one public announcement per browsing session. Only published offer
 // metadata is used; no admin access or private data is required.
 (() => {
-  const key = 'ssh-announcement-dismissed-v1';
+  if (!document.querySelector('main .offer-showcase')) return;
+  const key = 'ssh-offers-welcome-v2';
   try { if (sessionStorage.getItem(key)) return; } catch { /* Storage may be disabled. */ }
   if (!['http:', 'https:', 'file:'].includes(location.protocol)) return;
   const dialog = document.createElement('dialog');
@@ -76,9 +78,12 @@ if (location.protocol === 'http:' || location.protocol === 'https:') {
   close.className = 'site-announcement-close';
   close.setAttribute('aria-label', 'Close announcement');
   close.textContent = '×';
+  const kicker = document.createElement('span');
+  kicker.className = 'site-announcement-kicker';
+  kicker.textContent = 'Selvan Steel House';
   const title = document.createElement('h2');
   title.id = 'site-announcement-title';
-  title.textContent = 'Store updates';
+  title.textContent = 'Discover our offers';
   const message = document.createElement('p');
   message.textContent = 'Explore the latest offers at Selvan Steel House.';
   const image = document.createElement('img');
@@ -88,7 +93,7 @@ if (location.protocol === 'http:' || location.protocol === 'https:') {
   link.className = 'site-announcement-link';
   link.href = window.sshPath('offers/');
   link.textContent = 'View offers';
-  dialog.append(close, title, image, message, link);
+  dialog.append(close, kicker, title, image, message, link);
   const open = () => {
     if (!dialog.isConnected && typeof dialog.showModal === 'function') {
       document.body.append(dialog);
@@ -96,6 +101,7 @@ if (location.protocol === 'http:' || location.protocol === 'https:') {
       try { sessionStorage.setItem(key, '1'); } catch { /* Storage may be disabled. */ }
     }
   };
+  open();
   close.addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => dialog.remove());
   dialog.addEventListener('click', event => {
@@ -106,7 +112,7 @@ if (location.protocol === 'http:' || location.protocol === 'https:') {
     }
   });
   // A slow or unavailable feed must not delay the announcement indefinitely.
-  if (location.protocol === 'file:') { open(); return; }
+  if (location.protocol === 'file:') return;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 1500);
   fetch(window.sshPath('images/website-media.json'), { cache: 'no-cache', credentials: 'omit',
@@ -130,5 +136,5 @@ if (location.protocol === 'http:' || location.protocol === 'https:') {
       image.hidden = false;
     })
     .catch(() => { /* Use the general store update when no feed is available. */ })
-    .finally(() => { clearTimeout(timeout); open(); });
+    .finally(() => { clearTimeout(timeout); });
 })();
