@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 
 export const pages = ['index', 'products', 'offers', 'gallery', 'store-gallery', 'about', 'contact', 'timeline'];
-export const categories = ['home-appliances', 'small-kitchen-appliances', 'furniture', 'mobile-phones', 'cleaning-and-floor-care'];
+export const categories = ['vessels-and-utensils', 'home-appliances', 'small-kitchen-appliances', 'furniture', 'mobile-phones', 'cleaning-and-floor-care'];
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 // Keep source pages usable at their old .html URLs while linking to directory indexes.

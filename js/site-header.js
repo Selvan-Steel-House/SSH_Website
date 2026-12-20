@@ -9,7 +9,7 @@ if (location.protocol === 'http:' || location.protocol === 'https:') {
   const legacy = location.pathname.match(/\/(index|products|offers|gallery|store-gallery|about|contact|timeline)\.html$/);
   if (legacy) {
     const target = new URL(location.href);
-    const category = legacy[1] === 'products' && /^(home-appliances|small-kitchen-appliances|furniture|mobile-phones|cleaning-and-floor-care)$/.test(target.hash.slice(1)) ? target.hash.slice(1) : '';
+    const category = legacy[1] === 'products' && /^(vessels-and-utensils|home-appliances|small-kitchen-appliances|furniture|mobile-phones|cleaning-and-floor-care)$/.test(target.hash.slice(1)) ? target.hash.slice(1) : '';
     target.pathname = target.pathname.slice(0, -legacy[0].length) + '/' +
       (legacy[1] === 'index' ? '' : legacy[1] + '/') + (category ? category + '/' : '');
     if (category || target.hash === '#top') target.hash = '';
