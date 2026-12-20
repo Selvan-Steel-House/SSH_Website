@@ -5,6 +5,7 @@ import { pages, categories } from './clean-routes.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const files = [...pages.map(page => page + '.html'),
+  'branches/index.html',
   ...pages.filter(page => page !== 'index').map(page => page + '/index.html'),
   ...categories.map(category => 'products/' + category + '/index.html')];
 for (const file of files) {

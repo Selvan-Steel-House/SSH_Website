@@ -5,6 +5,7 @@ document.querySelectorAll(".whitehorse-products a[href]").forEach(link=>{
 });
 
 const carousel=document.querySelector(".promo");
+if(carousel){
 const slides=[...carousel.querySelectorAll(".promo-slide")];
 const dotsContainer=carousel.querySelector(".carousel-dots");
 const reducedMotion=matchMedia("(prefers-reduced-motion: reduce)");
@@ -37,6 +38,7 @@ document.addEventListener("visibilitychange",startTimer);
 reducedMotion.addEventListener("change",startTimer);
 showSlide(0);
 startTimer();
+}
 const dialog=document.getElementById("branch-dialog");
 dialog.querySelector("[data-close-branch]").addEventListener("click", () => dialog.close());
 let lastTrigger;

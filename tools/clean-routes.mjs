@@ -11,6 +11,7 @@ export function cleanLinks(html) {
   html = html.replace(/<a href="#top" class="site-footer-to-top"([^>]*)>([\s\S]*?)<\/a>/g,
     '<button type="button" class="site-footer-to-top"$1>$2</button>');
   return html.replace(/href="([^"]*)"/g, (full, href) => {
+    if (['#branches', './#branches', 'index.html#branches', '{{sections}}#branches'].includes(href)) return 'href="branches/"';
     if (href === '#top') return 'href="./"';
     const category = href.match(/^products\.html#([\w-]+)$/)?.[1];
     if (categories.includes(category)) return 'href="products/' + category + '/"';
@@ -47,6 +48,15 @@ export function routeEntries(sources) {
   for (const category of categories) {
     result.set('products/' + category + '/index.html', routeHtml(sources.get('products.html'), 2, category));
   }
+  const home = sources.get('index.html');
+  const branchSection = home.match(/<section\b[^>]*class="branch-band"[^>]*>[\s\S]*?<\/section>/i)?.[0];
+  if (!branchSection) throw Error('Missing home branch section');
+  let branches = home.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i,
+    '<main id="main">' + branchSection + '</main>');
+  branches = branches.replace(/<title>[^<]*<\/title>/i, '<title>Branches · Selvan Steel House</title>')
+    .replace(/(<a href="\.\/" )aria-current="page"(>Home<\/a>)/, '$1$2')
+    .replace('<a href="branches/">Branches</a>', '<a href="branches/" aria-current="page">Branches</a>');
+  result.set('branches/index.html', routeHtml(branches, 1));
   return result;
 }
 

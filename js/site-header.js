@@ -2,6 +2,10 @@
 window.sshPath = path => (document.documentElement.dataset.siteRoot || '') + path;
 // Redirect old shared .html links to the matching clean directory URL.
 if (location.protocol === 'http:' || location.protocol === 'https:') {
+  if (location.hash === '#branches' && !document.documentElement.dataset.siteRoot &&
+      location.pathname.endsWith('/')) {
+    location.replace(new URL('branches/', location.href).href);
+  }
   const legacy = location.pathname.match(/\/(index|products|offers|gallery|store-gallery|about|contact|timeline)\.html$/);
   if (legacy) {
     const target = new URL(location.href);
