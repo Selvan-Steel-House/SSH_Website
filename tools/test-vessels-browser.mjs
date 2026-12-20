@@ -45,7 +45,33 @@ try {
   const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
   const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
   await send('Page.enable', {}, sessionId);
-  if (process.argv[2] === '--mobile-audit') {
+  if (process.argv[2] === '--compare-tiles') {
+    const target = pathToFileURL(resolve('products/index.html')).href;
+    for (const width of [320, 390, 768, 1440, 1920]) {
+      await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false }, sessionId);
+      await send('Page.navigate', { url: target }, sessionId);
+      let result;
+      for (let attempt = 0; attempt < 40; attempt++) {
+        await new Promise(r => setTimeout(r, 250));
+        try {
+          const response = await send('Runtime.evaluate', { returnByValue: true, expression: `
+            (() => {
+              if (location.href !== ${JSON.stringify(target)} || document.readyState !== 'complete') return null;
+              return [...document.querySelectorAll('.catalog-group')].map(group => {
+                const rect = group.querySelector('.catalog-photo')?.getBoundingClientRect();
+                return [group.id, rect ? Math.round(rect.width) : 0];
+              });
+            })()` }, sessionId);
+          result = response.result?.value;
+          if (result?.length) break;
+        } catch {}
+      }
+      console.log(width + 'px', JSON.stringify(result));
+      const sizes = Object.fromEntries(result || []);
+      if (!sizes['vessels-and-utensils'] || !sizes['small-kitchen-appliances'] ||
+          Math.abs(sizes['vessels-and-utensils'] - sizes['small-kitchen-appliances']) > 1) process.exitCode = 1;
+    }
+  } else if (process.argv[2] === '--mobile-audit') {
     const base = process.argv[3];
     const routes = ['', 'branches/', ...pages.filter(p => p !== 'index').map(p => p + '/'),
       ...categories.map(c => 'products/' + c + '/')];
