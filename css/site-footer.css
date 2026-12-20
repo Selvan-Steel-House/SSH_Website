@@ -53,6 +53,9 @@ body#top, body .story-band, body .branch-band, body .products {
   transform: translateY(-50%);
 }
 .site-footer .site-footer-to-top {
+  border: 0;
+  padding: 0;
+  cursor: pointer;
   position: fixed;
   right: max(16px, env(safe-area-inset-right));
   bottom: max(20px, env(safe-area-inset-bottom));

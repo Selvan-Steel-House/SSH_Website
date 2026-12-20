@@ -1,7 +1,7 @@
 (() => {
   const targets = [...document.querySelectorAll('[data-website-media]')];
   if (!targets.length || !['http:', 'https:'].includes(location.protocol)) return;
-  fetch('images/website-media.json', {
+  fetch(window.sshPath('images/website-media.json'), {
     cache: 'no-cache',
     credentials: 'omit',
     redirect: 'error',
@@ -25,7 +25,7 @@
               typeof item.alt !== 'string') continue;
           const figure = document.createElement('figure');
           const image = document.createElement('img');
-          image.src = 'images/' + section + '/' + item.id + '.' + item.ext;
+          image.src = window.sshPath('images/' + section + '/' + item.id + '.' + item.ext);
           image.alt = item.alt;
           image.loading = 'lazy';
           figure.append(image);

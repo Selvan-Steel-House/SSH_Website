@@ -49,7 +49,7 @@ document.querySelectorAll("[data-branch]").forEach(button=>button.addEventListen
   document.getElementById("branch-description").textContent=description;
   document.getElementById("branch-phone").href="tel:"+phone;
   document.getElementById("branch-map").href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(name+" "+address);
-  document.getElementById("branch-gallery").href="store-gallery.html?branch="+encodeURIComponent(branchId);
+  document.getElementById("branch-gallery").href=window.sshPath("store-gallery/?branch=")+encodeURIComponent(branchId);
   lastTrigger=button;
   dialog.showModal();
 }));

@@ -1,3 +1,17 @@
+// Generated directory routes retain the site root for dynamic media and links.
+window.sshPath = path => (document.documentElement.dataset.siteRoot || '') + path;
+// Redirect old shared .html links to the matching clean directory URL.
+if (location.protocol === 'http:' || location.protocol === 'https:') {
+  const legacy = location.pathname.match(/\/(index|products|offers|gallery|store-gallery|about|contact|timeline)\.html$/);
+  if (legacy) {
+    const target = new URL(location.href);
+    const category = legacy[1] === 'products' && /^(home-appliances|small-kitchen-appliances|furniture|mobile-phones|cleaning-and-floor-care)$/.test(target.hash.slice(1)) ? target.hash.slice(1) : '';
+    target.pathname = target.pathname.slice(0, -legacy[0].length) + '/' +
+      (legacy[1] === 'index' ? '' : legacy[1] + '/') + (category ? category + '/' : '');
+    if (category || target.hash === '#top') target.hash = '';
+    location.replace(target.href);
+  }
+}
 (() => {
   const ribbon = document.querySelector(".utility-strip");
   const track = ribbon?.querySelector(".announcement-track");
@@ -17,6 +31,11 @@
   }
   const topLink = document.querySelector(".site-footer-to-top");
   if (topLink) {
+    topLink.addEventListener('click', event => {
+      event.preventDefault();
+      if (location.hash === '#top') history.replaceState(history.state, '', location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
     const updateTopLink = () => { topLink.hidden = window.scrollY < 180; };
     window.addEventListener("scroll", updateTopLink, { passive: true });
     window.addEventListener("pageshow", updateTopLink);
@@ -63,7 +82,7 @@
   image.hidden = true;
   const link = document.createElement('a');
   link.className = 'site-announcement-link';
-  link.href = 'offers.html';
+  link.href = window.sshPath('offers/');
   link.textContent = 'View offers';
   dialog.append(close, title, image, message, link);
   const open = () => {
@@ -86,7 +105,7 @@
   if (location.protocol === 'file:') { open(); return; }
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 1500);
-  fetch('images/website-media.json', { cache: 'no-cache', credentials: 'omit',
+  fetch(window.sshPath('images/website-media.json'), { cache: 'no-cache', credentials: 'omit',
     redirect: 'error', referrerPolicy: 'no-referrer', signal: controller.signal })
     .then(response => {
       if (!response.ok || !response.headers.get('content-type')?.startsWith('application/json')) return null;
@@ -103,7 +122,7 @@
         ? offer.caption : 'See this and more offers in store.';
       image.alt = offer.alt;
       image.addEventListener('error', () => { image.hidden = true; }, { once: true });
-      image.src = 'images/offers/' + offer.id + '.' + offer.ext;
+      image.src = window.sshPath('images/offers/' + offer.id + '.' + offer.ext);
       image.hidden = false;
     })
     .catch(() => { /* Use the general store update when no feed is available. */ })

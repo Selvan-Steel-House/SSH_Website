@@ -1,5 +1,5 @@
 // Use assets/Store images/ for all branch photos. Add floor photos under that floor's entry.
-const storeImageFolder = "assets/Store%20images/";
+const storeImageFolder = window.sshPath("assets/Store%20images/");
 const branches = {
   nehru: {
     name: "Selvan Steel House - Nehru Bazaar",

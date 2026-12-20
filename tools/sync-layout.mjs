@@ -30,8 +30,8 @@ for (const [file, page] of Object.entries(pages)) {
     const to = updated.indexOf(end);
     if (from < 0 || to < from) throw new Error('Missing ' + key + ' markers in ' + file);
     const markup = template.replaceAll('\r\n', '\n')
-      .replaceAll('{{home}}', page === 'home' ? '#top' : 'index.html')
-      .replaceAll('{{sections}}', page === 'home' ? '' : 'index.html')
+      .replaceAll('{{home}}', './')
+      .replaceAll('{{sections}}', page === 'home' ? '' : './')
       .replace(/\{\{current:(\w+)\}\}/g, (_, item) => item === page ? ' aria-current="page"' : '');
     updated = updated.slice(0, from + start.length) + '\n' + markup + '\n' + updated.slice(to);
   }

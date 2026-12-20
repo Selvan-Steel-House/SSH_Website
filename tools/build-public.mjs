@@ -2,6 +2,7 @@ import { copyFile, lstat, mkdir, mkdtemp, readFile, realpath, writeFile } from '
 import { dirname, isAbsolute, posix, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { cleanPublicPhoto } from './public-images.mjs';
+import { routeEntries } from './clean-routes.mjs';
 
 const root = await realpath(fileURLToPath(new URL('../', import.meta.url)));
 const pages = ['index.html', 'products.html', 'offers.html', 'gallery.html',
@@ -103,6 +104,7 @@ outputs.set('_headers', '/*\n'
   + '  Referrer-Policy: no-referrer\n'
   + '  Permissions-Policy: camera=(), microphone=(), geolocation=()\n');
 
+for (const [name, html] of routeEntries(outputs)) outputs.set(name, html);
 const verifiedAssets = await Promise.all([...assets].map(async name => [name, await sourcePath(name)]));
 const buildRoot = resolve(root, 'build');
 await mkdir(buildRoot, { recursive: true });
