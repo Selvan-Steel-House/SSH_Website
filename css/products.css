@@ -34,8 +34,7 @@
 .catalog-mobiles{--tile-accent:#c9d5ef;--tile-label:#344977;--sheet-width:200%;--sheet-height:100%}
 .catalog-clean{--tile-accent:#bddde0;--tile-label:#235864;--sheet-width:200%;--sheet-height:100%}
 .catalog-vessels{--tile-accent:#e5c99b;--tile-label:#664024;--sheet-width:100%;--sheet-height:100%}
-.catalog-vessels .catalog-tile{--sheet-x:0%;--sheet-y:0%}
-.catalog-vessels .catalog-photo img{object-fit:contain}
+.catalog-vessels .catalog-photo img{left:0;top:0;object-fit:contain}
 .catalog-group h2{color:#a02b40;font:italic 700 clamp(1.6rem,2.6vw,2.45rem)/1.1 Georgia,serif;margin:0 0 .35rem}
 .catalog-intro{color:#665647;margin:.45rem 0 1.1rem}
 .catalog-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,1.2vw,16px);list-style:none;margin:0;padding:0}
