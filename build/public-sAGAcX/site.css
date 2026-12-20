@@ -1,0 +1,150 @@
+/* Site-wide palette and the shared, non-sticky header. */
+:root {
+  --ivory: #f7efdf;
+  --paper: #f9f2e5;
+  --sandal: #f3e8d4;
+  --cocoa: #2f1e17;
+  --muted: #66564c;
+  --gold: #b87d14;
+  --button: #e3ad3d;
+  --brand-gold: #ffab00;
+  --rule: #e6d9bf;
+  --page-gutter: clamp(12px, 2vw, 40px);
+  --display-font: Georgia, "Times New Roman", serif;
+  --body-font: "Century Gothic", "Avenir Next", Inter, "Segoe UI", Arial, sans-serif;
+  --menu-font: 600 15px/1.6 var(--body-font);
+  --menu-ink: var(--cocoa);
+  --menu-active-ink: #80500a;
+  --display-ink: #8e5c18;
+  color: var(--cocoa);
+  background: var(--paper);
+  font: 100%/1.6 var(--body-font);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+img { display: block; max-width: 100%; }
+.site-banner { width: 100%; height: min(28vw, 410px); object-fit: fill; }
+@media (max-width: 780px) { .site-banner { height: auto; } }
+a { color: inherit; }
+button { font: inherit; }
+h1, h2, h3, p { margin: 0; }
+.timeline-intro h1 {
+  color: var(--display-ink); font-family: var(--display-font); font-style: italic;
+}
+:focus-visible { outline: 3px solid #8a580c; outline-offset: 4px; }
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 16px; }
+.shell { width: auto; margin-inline: var(--page-gutter); }
+.skip { position: absolute; z-index: 5; top: 8px; left: 8px; padding: 10px; background: var(--sandal); transform: translateY(-175%); }
+.skip:focus { transform: none; }
+.utility-strip {
+  --announcement-height: 38px;
+  background: var(--brand-gold);
+  color: var(--cocoa);
+  font-size: .875rem;
+  font-weight: 700;
+  text-align: center;
+}
+.announcement-track p {
+  display: grid;
+  place-items: center;
+  min-height: var(--announcement-height);
+  padding: .2rem .5rem;
+  line-height: 1.25;
+}
+.announcement-track .announcement-copy, .announcement-toggle { display: none; }
+@media (max-width: 540px) {
+  .utility-strip { --announcement-height: 50px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .utility-strip.is-rotating {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+    align-items: center;
+    padding-inline: .5rem;
+  }
+  .is-rotating .announcement-window {
+    grid-column: 2;
+    height: var(--announcement-height);
+    overflow: hidden;
+  }
+  .is-rotating .announcement-track { animation: announcement-scroll 12s ease-in-out infinite; }
+  .is-rotating .announcement-track p { height: var(--announcement-height); }
+  .is-rotating .announcement-track .announcement-copy { display: grid; }
+  .is-rotating.is-paused .announcement-track, .is-rotating .announcement-window:hover .announcement-track {
+    animation-play-state: paused;
+  }
+  .is-rotating .announcement-toggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+  }
+  /* Keep the ribbon uncluttered while preserving a keyboard-accessible pause. */
+  .is-rotating .announcement-toggle:not(:focus-visible) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @keyframes announcement-scroll {
+    0%, 42% { transform: translateY(0); }
+    50%, 92% { transform: translateY(-33.3333%); }
+    100% { transform: translateY(-66.6667%); }
+  }
+}
+.social-links{display:flex;align-items:center;gap:4px}.social-links a{width:30px;height:32px;display:grid;place-items:center;border-radius:5px;font:bold 1.18rem/1 Arial,sans-serif}.social-links svg{width:16px;height:16px}
+.social-rail{position:fixed;z-index:2;right:9px;top:max(35%,225px);transform:translateY(-50%);flex-direction:column;gap:5px}.social-rail a{width:35px;height:36px;color:white;text-decoration:none}.social-rail a:hover{filter:brightness(.82)}.facebook{--brand:#385793}.twitter{--brand:#17628d}.instagram{--brand:#704354}.whatsapp{--brand:#207638}.youtube{--brand:#ba2929}.social-rail a{background:var(--brand)}
+@media(max-width:780px){.social-rail{display:none}}
+.header {
+  --homepage-menu-width: 1520px;
+  background: var(--paper); border-bottom: 1px solid var(--rule);
+}
+.header .shell {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  /* Match the homepage's original menu inset without capping page content. */
+  width: 100%; margin-inline: 0; min-height: 64px;
+  padding: 6px max(16px, calc((100% - var(--homepage-menu-width)) / 2)) 6px 12px;
+}
+.header .logo { position: relative; display: block; width: 276px; height: 60px; overflow: hidden; flex: none; }
+.header .logo img { position: absolute; top: 50%; left: 0; transform: translateY(-50%); width: 100%; height: auto; }
+.header .brand-pair { display: flex; align-items: center; flex: none; gap: 14px; }
+.header .whitehorse-logo {
+  display: grid; place-items: center; width: 100px; height: 64px;
+  border-left: 1px solid var(--rule); padding-left: 12px;
+}
+.header .whitehorse-logo img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.nav { display: flex; align-items: center; gap: clamp(14px, 2.25vw, 30px); }
+.header .nav a, .header .menu, .catalog-jumps a, .store-floor-links a {
+  font: var(--menu-font);
+  letter-spacing: normal;
+  color: var(--menu-ink);
+}
+.nav a { position: relative; padding-block: 12px; text-decoration: none; white-space: nowrap; }
+.nav a:hover, .nav a[aria-current] { color: var(--menu-active-ink); }
+.nav a[aria-current]::after { position: absolute; content: ""; inset: auto 0 6px; height: 2px; background: var(--gold); }
+.btn { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 10px 17px; background: var(--button); color: #2a1b10; border: 1px solid transparent; border-radius: 8px; font-size: .9375rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #efbb4e; }
+.btn.secondary { border-color: #bfa571; background: transparent; }
+.btn.secondary:hover { background: var(--sandal); }
+.header .menu { display: none; }
+@media (min-width: 901px) and (max-width: 1020px) {
+  .header .logo { width: 211px; }
+  .header .whitehorse-logo { width: 82px; }
+}
+@media (max-width: 900px) {
+  .shell { width: calc(100% - 44px); }
+  .header .shell { flex-wrap: wrap; gap: 0; min-height: 60px; }
+  .header .logo { width: clamp(140px, 45vw, 240px); height: 54px; }
+  .header .brand-pair { gap: 8px; }
+  .header .whitehorse-logo { width: clamp(58px, 17vw, 78px); height: 48px; padding-left: 6px; }
+  .header .menu { display: inline-flex; min-height: 44px; }
+  .nav { display: none; width: 100%; flex-wrap: wrap; gap: 2px 18px; padding-block: 8px; }
+  .nav.is-open { display: flex; }
+  .nav a { display: flex; align-items: center; min-height: 44px; padding-block: 6px; }
+  .nav a[aria-current]::after { bottom: 1px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
