@@ -64,6 +64,9 @@
 @media(min-width:1550px){
   :is(.catalog-kitchen,.catalog-furniture,.catalog-mobiles,.catalog-clean) .catalog-tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
 }
+@media(max-width:900px){
+  .catalog-slide{min-height:0}
+}
 @media(max-width:640px){
   .catalog-slide{min-height:0;aspect-ratio:auto}
   .catalog-slide>img{height:auto;aspect-ratio:3/1;object-fit:contain}
